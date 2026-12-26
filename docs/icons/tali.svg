@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<title>tali — original Pharaonix store icon (not an official logo)</title>
+<defs>
+<linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ff5a7a"/><stop offset="1" stop-color="#d61c4e"/>
+</linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".38"/>
+<stop offset=".55" stop-color="#ffffff" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<rect x="14" y="22" width="228" height="228" rx="54" fill="rgba(15,10,30,.30)"/>
+<rect x="14" y="14" width="228" height="228" rx="54" fill="url(#tile)"/>
+<rect x="14" y="14" width="228" height="228" rx="54" fill="url(#gloss)"/>
+<rect x="17" y="17" width="222" height="222" rx="51" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="3"/>
+<g transform="translate(0,-4)"><g transform="rotate(-12 104 104)"><rect x="52" y="52" width="104" height="104" rx="24" fill="#ffffff" opacity="1" stroke="none" stroke-width="0"/><circle cx="82" cy="82" r="13" fill="#a8123c" opacity="1" stroke="none" stroke-width="0"/><circle cx="126" cy="82" r="13" fill="#a8123c" opacity="1" stroke="none" stroke-width="0"/><circle cx="104" cy="104" r="13" fill="#a8123c" opacity="1" stroke="none" stroke-width="0"/><circle cx="82" cy="126" r="13" fill="#a8123c" opacity="1" stroke="none" stroke-width="0"/><circle cx="126" cy="126" r="13" fill="#a8123c" opacity="1" stroke="none" stroke-width="0"/></g><g transform="rotate(14 164 164)"><rect x="116" y="116" width="96" height="96" rx="22" fill="#a8123c" opacity="1" stroke="none" stroke-width="0"/><circle cx="144" cy="144" r="12" fill="#ffffff" opacity="1" stroke="none" stroke-width="0"/><circle cx="184" cy="184" r="12" fill="#ffffff" opacity="1" stroke="none" stroke-width="0"/></g></g>
+
+</svg>

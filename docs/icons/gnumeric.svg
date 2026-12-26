@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<title>gnumeric — original Pharaonix store icon (not an official logo)</title>
+<defs>
+<linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#22c3a6"/><stop offset="1" stop-color="#0e9488"/>
+</linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".38"/>
+<stop offset=".55" stop-color="#ffffff" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<rect x="14" y="22" width="228" height="228" rx="54" fill="rgba(15,10,30,.30)"/>
+<rect x="14" y="14" width="228" height="228" rx="54" fill="url(#tile)"/>
+<rect x="14" y="14" width="228" height="228" rx="54" fill="url(#gloss)"/>
+<rect x="17" y="17" width="222" height="222" rx="51" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="3"/>
+<g transform="translate(0,-4)"><rect x="58" y="66" width="32" height="30" rx="4" fill="#0a756c" opacity="0.9" stroke="none" stroke-width="0"/><rect x="94" y="66" width="32" height="30" rx="4" fill="#0a756c" opacity="0.9" stroke="none" stroke-width="0"/><rect x="130" y="66" width="32" height="30" rx="4" fill="#0a756c" opacity="0.9" stroke="none" stroke-width="0"/><rect x="166" y="66" width="32" height="30" rx="4" fill="#0a756c" opacity="0.9" stroke="none" stroke-width="0"/><rect x="58" y="100" width="32" height="30" rx="4" fill="#0a756c" opacity="0.9" stroke="none" stroke-width="0"/><rect x="94" y="100" width="32" height="30" rx="4" fill="#ffffff" opacity="1" stroke="none" stroke-width="0"/><rect x="130" y="100" width="32" height="30" rx="4" fill="#ffffff" opacity="1" stroke="none" stroke-width="0"/><rect x="166" y="100" width="32" height="30" rx="4" fill="#ffffff" opacity="1" stroke="none" stroke-width="0"/><rect x="58" y="134" width="32" height="30" rx="4" fill="#0a756c" opacity="0.9" stroke="none" stroke-width="0"/><rect x="94" y="134" width="32" height="30" rx="4" fill="#ffffff" opacity="1" stroke="none" stroke-width="0"/><rect x="130" y="134" width="32" height="30" rx="4" fill="#ffffff" opacity="1" stroke="none" stroke-width="0"/><rect x="166" y="134" width="32" height="30" rx="4" fill="#ffffff" opacity="1" stroke="none" stroke-width="0"/><rect x="58" y="168" width="32" height="30" rx="4" fill="#0a756c" opacity="0.9" stroke="none" stroke-width="0"/><rect x="94" y="168" width="32" height="30" rx="4" fill="#ffffff" opacity="1" stroke="none" stroke-width="0"/><rect x="130" y="168" width="32" height="30" rx="4" fill="#ffffff" opacity="1" stroke="none" stroke-width="0"/><rect x="166" y="168" width="32" height="30" rx="4" fill="#ffffff" opacity="1" stroke="none" stroke-width="0"/><path d="M66 206 l38-30 34 16 52-44" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /></g>
+
+</svg>

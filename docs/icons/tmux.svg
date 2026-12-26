@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<title>tmux — original Pharaonix store icon (not an official logo)</title>
+<defs>
+<linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#51cf66"/><stop offset="1" stop-color="#0d7a48"/>
+</linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".38"/>
+<stop offset=".55" stop-color="#ffffff" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<rect x="14" y="22" width="228" height="228" rx="54" fill="rgba(15,10,30,.30)"/>
+<rect x="14" y="14" width="228" height="228" rx="54" fill="url(#tile)"/>
+<rect x="14" y="14" width="228" height="228" rx="54" fill="url(#gloss)"/>
+<rect x="17" y="17" width="222" height="222" rx="51" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="3"/>
+<g transform="translate(0,-4)"><rect x="46" y="58" width="164" height="140" rx="16" fill="#ffffff" opacity="1" stroke="none" stroke-width="0"/><rect x="46" y="58" width="164" height="34" rx="16" fill="#0a613a" opacity="1" stroke="none" stroke-width="0"/><circle cx="66" cy="75" r="7" fill="#ffffff" opacity="1" stroke="none" stroke-width="0"/><circle cx="90" cy="75" r="7" fill="#ffffff" opacity="0.75" stroke="none" stroke-width="0"/><circle cx="114" cy="75" r="7" fill="#ffffff" opacity="0.5" stroke="none" stroke-width="0"/><path d="M128 92 v106 M46 146 h82" fill="none" stroke="#0a613a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><path d="M66 118 l18 12-18 12 M146 170 h40" fill="none" stroke="#0a613a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /></g>
+
+</svg>

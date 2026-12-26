@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<title>iperf3 — original Pharaonix store icon (not an official logo)</title>
+<defs>
+<linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#74c0fc"/><stop offset="1" stop-color="#1971c2"/>
+</linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".38"/>
+<stop offset=".55" stop-color="#ffffff" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<rect x="14" y="22" width="228" height="228" rx="54" fill="rgba(15,10,30,.30)"/>
+<rect x="14" y="14" width="228" height="228" rx="54" fill="url(#tile)"/>
+<rect x="14" y="14" width="228" height="228" rx="54" fill="url(#gloss)"/>
+<rect x="17" y="17" width="222" height="222" rx="51" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="3"/>
+<g transform="translate(0,-4)"><path d="M52 176 a84 84 0 0 1 152 0" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" /><path d="M128 168 L176 104" fill="none" stroke="#145a9c" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" /><circle cx="128" cy="168" r="15" fill="#ffffff" opacity="1" stroke="none" stroke-width="0"/><circle cx="62.0" cy="168.0" r="7" fill="#ffffff" opacity="1" stroke="none" stroke-width="0"/><circle cx="74.60487837125348" cy="129.20617334869678" r="7" fill="#ffffff" opacity="1" stroke="none" stroke-width="0"/><circle cx="107.60487837125348" cy="105.23026992451986" r="7" fill="#ffffff" opacity="1" stroke="none" stroke-width="0"/><circle cx="148.39512162874652" cy="105.23026992451986" r="7" fill="#ffffff" opacity="1" stroke="none" stroke-width="0"/><circle cx="181.39512162874652" cy="129.20617334869678" r="7" fill="#ffffff" opacity="1" stroke="none" stroke-width="0"/><circle cx="194.0" cy="168.0" r="7" fill="#ffffff" opacity="1" stroke="none" stroke-width="0"/></g>
+
+</svg>

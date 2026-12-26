@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<title>eza — original Pharaonix store icon (not an official logo)</title>
+<defs>
+<linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#94d82d"/><stop offset="1" stop-color="#5c940d"/>
+</linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".38"/>
+<stop offset=".55" stop-color="#ffffff" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<rect x="14" y="22" width="228" height="228" rx="54" fill="rgba(15,10,30,.30)"/>
+<rect x="14" y="14" width="228" height="228" rx="54" fill="url(#tile)"/>
+<rect x="14" y="14" width="228" height="228" rx="54" fill="url(#gloss)"/>
+<rect x="17" y="17" width="222" height="222" rx="51" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="3"/>
+<g transform="translate(0,-4)"><path d="M48 78 a10 10 0 0 1 10-10 h44 l18 20 h78 a10 10 0 0 1 10 10 v84 a14 14 0 0 1-14 14 H62 a14 14 0 0 1-14-14 Z" fill="#ffffff"/><path d="M48 104 h160 v78 a14 14 0 0 1-14 14 H62 a14 14 0 0 1-14-14 Z" fill="#47730a" opacity=".45"/><path d="M82 132 h92 M82 158 h92 M82 184 h58" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /></g>
+
+</svg>

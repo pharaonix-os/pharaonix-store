@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<title>bat — original Pharaonix store icon (not an official logo)</title>
+<defs>
+<linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#845ef7"/><stop offset="1" stop-color="#4a2a9c"/>
+</linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".38"/>
+<stop offset=".55" stop-color="#ffffff" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<rect x="14" y="22" width="228" height="228" rx="54" fill="rgba(15,10,30,.30)"/>
+<rect x="14" y="14" width="228" height="228" rx="54" fill="url(#tile)"/>
+<rect x="14" y="14" width="228" height="228" rx="54" fill="url(#gloss)"/>
+<rect x="17" y="17" width="222" height="222" rx="51" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="3"/>
+<g transform="translate(0,-4)"><path d="M76 48 H158 L192 82 V208 H76 Z" fill="#ffffff"/><path d="M158 48 V82 H192" fill="none" stroke="rgba(20,16,40,.28)" stroke-width="5"/><path d="M158 58 L158 92 L192 92 Z" fill="#382078"/><path d="M96 138 q18-26 38-8 q20-18 38 8 q-16-4-22 12 q-8-10-16-2 q-8-8-16 2 q-6-16-22-12Z" fill="#382078"/><path d="M96 176 H172" fill="none" stroke="#382078" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /></g>
+
+</svg>

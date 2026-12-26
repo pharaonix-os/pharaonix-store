@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<title>nnn — original Pharaonix store icon (not an official logo)</title>
+<defs>
+<linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#69db7c"/><stop offset="1" stop-color="#1f9d44"/>
+</linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity=".38"/>
+<stop offset=".55" stop-color="#ffffff" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<rect x="14" y="22" width="228" height="228" rx="54" fill="rgba(15,10,30,.30)"/>
+<rect x="14" y="14" width="228" height="228" rx="54" fill="url(#tile)"/>
+<rect x="14" y="14" width="228" height="228" rx="54" fill="url(#gloss)"/>
+<rect x="17" y="17" width="222" height="222" rx="51" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="3"/>
+<g transform="translate(0,-4)"><rect x="52" y="62" width="42" height="132" rx="10" fill="#ffffff" opacity="1" stroke="none" stroke-width="0"/><rect x="106" y="62" width="42" height="132" rx="10" fill="#177a35" opacity="1" stroke="none" stroke-width="0"/><rect x="160" y="62" width="42" height="132" rx="10" fill="#ffffff" opacity="1" stroke="none" stroke-width="0"/><path d="M64 96 h18 M64 124 h18 M172 96 h18 M172 124 h18" fill="none" stroke="#177a35" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></g>
+
+</svg>
