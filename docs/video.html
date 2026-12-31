@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فيديو خفيف — Egyptory</title>
+<style>
+:root{
+  --bg:#0b0906; --panel:rgba(24,19,12,.72); --panel2:rgba(36,28,16,.66);
+  --cream:#f3e9d2; --muted:#c9b992; --gold:#d9a441; --gold2:#f0c877;
+  --burg:#7a1f2b; --burg2:#a52a3a; --line:rgba(217,164,65,.45);
+  --spec:rgba(255,240,200,.28); --shadow:0 18px 44px rgba(0,0,0,.55);
+  --input:rgba(10,8,5,.78);
+}
+body.light{
+  --bg:#f3ead6; --panel:rgba(255,250,238,.72); --panel2:rgba(255,244,220,.66);
+  --cream:#241a0c; --muted:#6d5a33; --gold:#a9761c; --gold2:#8a5f10;
+  --burg:#7a1f2b; --burg2:#a52a3a; --line:rgba(140,100,30,.45);
+  --spec:rgba(255,255,255,.8); --shadow:0 18px 40px rgba(90,60,10,.25);
+  --input:rgba(255,252,244,.85);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  background:
+    radial-gradient(720px 460px at 88% -6%, rgba(122,31,43,.5), transparent 62%),
+    radial-gradient(820px 560px at -8% 108%, rgba(217,164,65,.34), transparent 60%),
+    radial-gradient(560px 380px at 45% 42%, rgba(217,164,65,.10), transparent 65%),
+    var(--bg);
+  color:var(--cream); min-height:100vh; overflow-x:hidden;
+}
+body.light{background:
+    radial-gradient(720px 460px at 88% -6%, rgba(165,42,58,.22), transparent 62%),
+    radial-gradient(820px 560px at -8% 108%, rgba(217,164,65,.4), transparent 60%),
+    var(--bg);}
+button{font-family:inherit;cursor:pointer;color:inherit;background:none;border:none}
+input{font-family:inherit}
+.glass{
+  background:linear-gradient(160deg,var(--panel2),var(--panel));
+  border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow), inset 0 1px 0 var(--spec);
+}
+/* الشريط الجانبي الأسود */
+#side{
+  position:fixed; top:14px; bottom:14px; right:14px; width:104px; z-index:5;
+  background:linear-gradient(180deg,#171208,#0d0a05);
+  border:1px solid var(--line); border-radius:22px; box-shadow:var(--shadow), inset 0 1px 0 rgba(255,240,200,.22);
+  display:flex; flex-direction:column; align-items:center; padding:16px 8px; gap:6px; color:#f3e9d2;
+}
+#side .logo{width:58px;height:58px;border-radius:50%;background:#000;border:1px solid var(--line);
+  display:grid;place-items:center;margin-bottom:2px}
+#side .brand{font-weight:800;font-size:15px;text-align:center;line-height:1.25}
+.strip{color:var(--gold);font-size:10px;letter-spacing:3px;white-space:nowrap;overflow:hidden}
+.strip b{color:var(--burg2);font-weight:400}
+.navbtn{width:86px;padding:9px 2px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:4px;
+  font-size:12.5px;color:#e8dcc0;border:1px solid transparent}
+.navbtn svg{width:24px;height:24px}
+.navbtn:hover{border-color:var(--line)}
+.navbtn.on{background:linear-gradient(160deg,var(--burg2),var(--burg));border-color:rgba(240,200,119,.5);color:#fff}
+#side .sp{flex:1}
+main{margin-right:132px;padding:26px 34px 40px;max-width:1180px}
+/* البداية: بحث فقط */
+#home{text-align:center;padding-top:5vh}
+.biglogo{width:132px;height:132px;margin:0 auto 18px;border-radius:26px;background:linear-gradient(160deg,#1c150a,#0a0704);
+  border:1px solid var(--line);box-shadow:var(--shadow),inset 0 1px 0 var(--spec);display:grid;place-items:center}
+.biglogo .ring{width:98px;height:98px;border-radius:50%;border:2px solid var(--burg2);display:grid;place-items:center;background:#000}
+h1{font-size:44px;font-weight:900}
+.sub{color:var(--muted);font-size:17px;margin:6px 0 4px}
+.searchbar{margin:26px auto 14px;max-width:660px;display:flex;align-items:center;gap:8px;
+  background:var(--input);border:1.5px solid var(--gold);border-radius:999px;padding:6px 8px 6px 22px;
+  box-shadow:var(--shadow),inset 0 1px 0 var(--spec)}
+.searchbar input{flex:1;background:none;border:none;outline:none;color:var(--cream);font-size:18px;padding:10px 4px}
+.searchbar input::placeholder{color:var(--muted)}
+.go{width:48px;height:48px;flex:none;border-radius:50%;background:linear-gradient(160deg,var(--gold2),var(--gold));
+  display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+.go svg{width:24px;height:24px}
+.hint{color:var(--muted);font-size:14.5px}
+.shortcuts{display:flex;justify-content:center;gap:26px;margin:30px 0 8px;flex-wrap:wrap}
+.sc{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13.5px;color:var(--cream)}
+.sc .c{width:66px;height:66px;border-radius:50%;border:1.5px solid var(--gold);
+  background:linear-gradient(160deg,var(--panel2),var(--panel));display:grid;place-items:center;
+  box-shadow:var(--shadow),inset 0 1px 0 var(--spec)}
+.sc .c svg{width:28px;height:28px}
+.sc:hover .c{border-color:var(--gold2)}
+.chips{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px;align-items:center}
+.chips .lbl{color:var(--muted);font-size:13.5px;width:100%}
+.chip{border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:14px;
+  background:linear-gradient(160deg,var(--panel2),var(--panel))}
+.chip:hover{border-color:var(--gold)}
+.note{max-width:660px;margin:30px auto 0;padding:16px 20px;font-size:15.5px}
+/* النتائج والتشغيل */
+.head h1{font-size:34px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 20px}
+.fbtn{border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:14.5px;
+  background:linear-gradient(160deg,var(--panel2),var(--panel));display:inline-flex;gap:7px;align-items:center}
+.fbtn svg{width:17px;height:17px}
+.fbtn.on{background:linear-gradient(160deg,var(--gold2),var(--gold));color:#241a0c;font-weight:700;border-color:transparent}
+#grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:start}
+.feat{overflow:hidden;cursor:pointer}
+.feat .thumb,.row .thumb{position:relative;background:#000}
+.feat img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.badge{position:absolute;top:12px;inset-inline-start:12px;background:linear-gradient(160deg,var(--burg2),var(--burg));
+  color:#fff;border-radius:999px;padding:4px 16px;font-size:13px}
+.dur{position:absolute;bottom:10px;inset-inline-end:10px;background:rgba(0,0,0,.78);color:#fff;
+  border-radius:7px;padding:2px 8px;font-size:13px;direction:ltr}
+.playdot{position:absolute;bottom:12px;inset-inline-start:12px;width:42px;height:42px;border-radius:50%;
+  background:rgba(0,0,0,.55);border:1.5px solid var(--gold2);display:grid;place-items:center}
+.playdot svg{width:18px;height:18px}
+.feat .meta{padding:16px 18px}
+.feat h3{font-size:20px;line-height:1.45}
+.meta .ch{color:var(--muted);font-size:14px;margin-top:5px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:9px 22px;font-size:15px;
+  border:1px solid var(--line);background:linear-gradient(160deg,var(--panel2),var(--panel))}
+.btn.gold{background:linear-gradient(160deg,var(--gold2),var(--gold));color:#241a0c;font-weight:800;border-color:transparent}
+.btn:hover{border-color:var(--gold)}
+.rows{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;gap:14px;padding:10px;cursor:pointer;align-items:center;text-align:start;width:100%}
+.row .thumb{flex:none;width:168px;border-radius:12px;overflow:hidden}
+.row img{width:168px;aspect-ratio:16/9;object-fit:cover;display:block}
+.row h3{font-size:16.5px;line-height:1.5}
+.more{display:block;margin:24px auto 0}
+.state{padding:34px 26px;text-align:center;font-size:16.5px;line-height:1.9}
+.state .btn{margin-top:14px}
+.foot{margin-top:26px;padding:14px 20px;font-size:14.5px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* التشغيل */
+#playerWrap{overflow:hidden}
+#stage{position:relative;background:#000;aspect-ratio:16/9}
+#stage img.poster{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
+#stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.bigplay{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(420px 240px at 50% 50%,rgba(0,0,0,.15),rgba(0,0,0,.55))}
+.bigplay .c{width:86px;height:86px;border-radius:50%;background:linear-gradient(160deg,var(--gold2),var(--gold));
+  display:grid;place-items:center;box-shadow:0 14px 34px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.6)}
+.bigplay svg{width:36px;height:36px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:16px 18px}
+.controls h3{width:100%;font-size:21px;line-height:1.5}
+.qbtn{border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:14px;direction:ltr}
+.qbtn.on{background:linear-gradient(160deg,var(--gold2),var(--gold));color:#241a0c;font-weight:800;border-color:transparent}
+input[type=range]{accent-color:var(--gold);width:110px}
+.warn{margin-top:16px;padding:14px 20px;font-size:14.5px;line-height:1.85;color:var(--muted)}
+.warn b{color:var(--gold2)}
+body.light .warn b{color:var(--gold)}
+#nextList{margin-top:14px;display:none;flex-direction:column;gap:12px}
+.hidden{display:none!important}
+@media(max-width:900px){#grid{grid-template-columns:1fr}main{margin-right:118px;padding:18px 16px 32px}}
+</style>
+</head>
+<body>
+
+<aside id="side">
+  <div class="logo" id="logoSm"></div>
+  <div class="brand">فيديو<br>خفيف</div>
+  <div class="strip">◇•<b>◇</b>•◇</div>
+  <button class="navbtn on" data-nav="home"></button>
+  <button class="navbtn" data-nav="all"></button>
+  <button class="navbtn" data-nav="fav"></button>
+  <button class="navbtn" data-nav="recent"></button>
+  <button class="navbtn" data-nav="quality"></button>
+  <button class="navbtn" data-nav="privacy"></button>
+  <div class="sp"></div>
+  <button class="navbtn" id="themeBtn"></button>
+  <div class="strip">◇•<b>◇</b>•◇</div>
+</aside>
+
+<main>
+  <!-- البداية: بحث فقط، مفيش حاجة بتتحمل -->
+  <section id="home">
+    <div class="biglogo"><div class="ring" id="logoBig"></div></div>
+    <h1>فيديو خفيف</h1>
+    <p class="sub">يوتيوب بس — من غير حساب ولا تعليقات ولا توصيات تقيلة</p>
+    <div class="strip" style="font-size:13px">◇•<b>◇</b>•◇•<b>◇</b>•◇•<b>◇</b>•◇•<b>◇</b>•◇•<b>◇</b>•◇•<b>◇</b>•◇</div>
+    <form class="searchbar" id="searchForm">
+      <input id="q" type="search" placeholder="دوّر على فيديو" autocomplete="off" aria-label="بحث فيديو">
+      <button class="go" type="submit" aria-label="ابحث" id="goBtn"></button>
+    </form>
+    <p class="hint">اكتب وابحث، والنتائج بالصور المصغرة تظهر بعد البحث بس</p>
+    <div class="shortcuts" id="shortcuts"></div>
+    <div class="chips" id="lastChips"></div>
+    <div class="note glass">مفيش حاجة بتتحمّل قبل ما تبحث — خفيف على جهازك من أول ثانية</div>
+  </section>
+
+  <!-- النتائج / المفضلة / آخر مشاهدة -->
+  <section id="list" class="hidden">
+    <div class="head">
+      <h1 id="listTitle">فيديو خفيف</h1>
+      <p class="sub">يوتيوب بس — من غير حساب ولا تعليقات ولا توصيات تقيلة</p>
+      <div class="strip" style="font-size:12px">◇•<b>◇</b>•◇•<b>◇</b>•◇•<b>◇</b>•◇•<b>◇</b>•◇</div>
+    </div>
+    <form class="searchbar" id="searchForm2" style="margin-inline:0;max-width:760px">
+      <input id="q2" type="search" placeholder="دوّر على فيديو" autocomplete="off" aria-label="بحث فيديو">
+      <button class="go" type="submit" aria-label="ابحث" id="goBtn2"></button>
+    </form>
+    <div class="filters" id="filters"></div>
+    <div id="listBody"></div>
+    <div class="foot glass"><span>الصور على قد الشاشة — النتائج على قد ما تطلب — فيديو واحد في المرة</span>
+      <span class="strip">◇•<b>◇</b>•◇•<b>◇</b>•◇</span></div>
+  </section>
+
+  <!-- التشغيل -->
+  <section id="play" class="hidden">
+    <button class="btn" id="backBtn">→ رجوع للنتائج</button>
+    <div class="glass" id="playerWrap" style="margin-top:16px">
+      <div id="stage"></div>
+      <div class="controls" id="controls"></div>
+    </div>
+    <div class="warn glass">
+      <b>تنبيه صريح:</b> التشغيل بالمشغل الرسمي المضمّن من يوتيوب، فالإعلانات وقيود التضمين بتاعة يوتيوب بتفضل موجودة.
+      بعض الفيديوهات ترفض التضمين، وساعتها افتحها من زر «فتح في يوتيوب». الجودة تلميح ليوتيوب وممكن يغيّرها حسب الاتصال.
+    </div>
+    <button class="btn more" id="nextBtn">إظهار التالي</button>
+    <div id="nextList"></div>
+  </section>
+</main>
+
+<script>
+"use strict";
+/* أيقونات SVG ثنائية اللون مرسومة محليًا — من غير أي مكتبة أو ملف خارجي */
+const G="#d9a441",B="#a52a3a",C="#f3e9d2";
+const I={
+ logo:'<svg width="52" height="52" viewBox="0 0 48 48"><path d="M24 4c7 8 12 15 12 23a12 12 0 1 1-24 0c0-8 5-15 12-23z" fill="'+G+'"/><circle cx="24" cy="27" r="6.5" fill="#0b0906"/><circle cx="24" cy="27" r="3" fill="'+B+'"/><path d="M24 4l3-2-1 5z" fill="'+C+'"/></svg>',
+ search:'<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="'+G+'" opacity=".45"/><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="'+G+'" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="'+B+'" stroke-width="2.6" stroke-linecap="round"/></svg>',
+ searchDark:'<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#241a0c" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="#241a0c" stroke-width="2.8" stroke-linecap="round"/></svg>',
+ grid:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2.5" fill="'+G+'"/><rect x="13" y="3" width="8" height="8" rx="2.5" fill="'+G+'" opacity=".45"/><rect x="3" y="13" width="8" height="8" rx="2.5" fill="'+B+'" opacity=".75"/><rect x="13" y="13" width="8" height="8" rx="2.5" fill="'+G+'" opacity=".7"/></svg>',
+ pin:'<svg viewBox="0 0 24 24"><path d="M14 3l7 7-3.5.5L13 15l.5 4.5L10 16l-5.5 5.5-1.5-1.5L8.5 14.5 5 11l4.5.5L14 7z" fill="'+G+'"/><path d="M14 3l7 7-3.5.5L13 15z" fill="'+B+'" opacity=".65"/></svg>',
+ hist:'<svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 1 2.2 5.3" fill="none" stroke="'+G+'" stroke-width="2.2" stroke-linecap="round"/><path d="M4 21v-5h5" fill="none" stroke="'+B+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8v4.5l3 2" fill="none" stroke="'+G+'" stroke-width="2.2" stroke-linecap="round"/></svg>',
+ sliders:'<svg viewBox="0 0 24 24"><path d="M3 8h9M17 8h4M3 16h3M11 16h10" stroke="'+G+'" stroke-width="2.2" stroke-linecap="round"/><circle cx="14.5" cy="8" r="2.6" fill="'+B+'"/><circle cx="8.5" cy="16" r="2.6" fill="'+G+'"/></svg>',
+ shield:'<svg viewBox="0 0 24 24"><path d="M12 2.5l8 3v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10v-6z" fill="'+G+'" opacity=".5"/><path d="M12 2.5l8 3v6c0 5-3.4 8.4-8 10z" fill="'+B+'" opacity=".55"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="'+C+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ play:'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#f3e9d2"/></svg>',
+ playDark:'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#241a0c"/></svg>',
+ vol:'<svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9v6h4l6 5V4L8 9z" fill="'+G+'"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="'+B+'" stroke-width="2" stroke-linecap="round"/></svg>',
+ mute:'<svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9v6h4l6 5V4L8 9z" fill="'+G+'" opacity=".5"/><path d="M16.5 9.5l5 5m0-5l-5 5" stroke="'+B+'" stroke-width="2.2" stroke-linecap="round"/></svg>',
+ sun:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="'+G+'"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="'+G+'" stroke-width="2" stroke-linecap="round"/></svg>'
+};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={
+ get(k,d){try{const v=localStorage.getItem("egyvid."+k);return v?JSON.parse(v):d}catch(e){return d}},
+ set(k,v){try{localStorage.setItem("egyvid."+k,JSON.stringify(v))}catch(e){}}
+};
+let quality=store.get("quality","360");           // 240/360/480 — 360 افتراضي
+let results=[], shown=0, current=null, muted=false, volume=80, lastQuery="";
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const thumb=(id,big)=>"https://i.ytimg.com/vi/"+id+"/"+(big?"hqdefault":"mqdefault")+".jpg";
+
+/* بناء الواجهة الثابتة */
+$("#logoSm").innerHTML=I.logo; $("#logoBig").innerHTML=I.logo;
+$("#goBtn").innerHTML=I.searchDark; $("#goBtn2").innerHTML=I.searchDark;
+const NAV=[["home","search","بحث"],["all","grid","الكل"],["fav","pin","المفضلة"],
+           ["recent","hist","آخر مشاهدة"],["quality","sliders","الجودة"],["privacy","shield","الخصوصية"]];
+$$("#side .navbtn[data-nav]").forEach((b,i)=>{b.innerHTML=I[NAV[i][1]]+"<span>"+NAV[i][2]+"</span>"});
+$("#themeBtn").innerHTML=I.sun+"<span>المظهر</span>";
+$("#shortcuts").innerHTML=NAV.slice(1).map(n=>
+  '<button class="sc" data-sc="'+n[0]+'"><span class="c">'+I[n[1]]+'</span>'+n[2]+'</button>').join("");
+
+function show(id){
+  ["home","list","play"].forEach(s=>$("#"+s).classList.toggle("hidden",s!==id));
+  window.scrollTo(0,0);
+}
+function setNav(k){$$("#side .navbtn[data-nav]").forEach(b=>b.classList.toggle("on",b.dataset.nav===k))}
+function renderChips(){
+  const last=store.get("searches",[]);
+  $("#lastChips").innerHTML=last.length
+    ? '<span class="lbl">آخر بحث:</span>'+last.map(q=>'<button class="chip" data-q="'+esc(q)+'">↻ '+esc(q)+'</button>').join("")
+    : "";
+  $$("#lastChips .chip").forEach(c=>c.onclick=()=>doSearch(c.dataset.q));
+}
+renderChips();
+if(store.get("theme","dark")==="light")document.body.classList.add("light");
+$("#themeBtn").onclick=()=>{
+  const light=document.body.classList.toggle("light");
+  store.set("theme",light?"light":"dark");
+};
+
+/* البحث: يوتيوب المباشر بيتمنع بـCORS عند الاستضافة، فالبحث بيمر عبر واجهات
+   Invidious/Piped عامة بترسل CORS، بتتابع بدائل ومهلة قصيرة لكل واحد.
+   اتجربت فعليًا 2026-12-31: yt.chocolatemoo53.com وpipedapi.ducks.party
+   وapi.piped.private.coffee رجّعوا نتائج عربية حقيقية بـAccess-Control-Allow-Origin: *.
+   التشغيل يفضل بالمشغل الرسمي youtube-nocookie بس. */
+const SEARCH_PROVIDERS=[
+  {kind:"invidious",base:"https://yt.chocolatemoo53.com"},
+  {kind:"piped",base:"https://pipedapi.ducks.party"},
+  {kind:"piped",base:"https://api.piped.private.coffee"},
+  {kind:"invidious",base:"https://inv.nadeko.net"},
+  {kind:"piped",base:"https://pipedapi.kavin.rocks"}
+];
+function fmtDur(sec){
+  sec=+sec||0; if(!sec)return "";
+  const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),x=sec%60;
+  return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0");
+}
+function fmtViews(n){
+  n=+n||0; if(!n)return "";
+  if(n>=1e6)return (n/1e6).toFixed(1).replace(/\.0$/,"")+" مليون مشاهدة";
+  if(n>=1e3)return (n/1e3).toFixed(1).replace(/\.0$/,"")+" ألف مشاهدة";
+  return n+" مشاهدة";
+}
+async function fetchJSON(url,ms){
+  const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),ms);
+  try{
+    const r=await fetch(url,{credentials:"omit",signal:ctl.signal});
+    if(!r.ok)throw new Error("http "+r.status);
+    return await r.json();
+  }finally{clearTimeout(t)}
+}
+async function fetchViaProvider(pv,q){
+  if(pv.kind==="invidious"){
+    const d=await fetchJSON(pv.base+"/api/v1/search?q="+encodeURIComponent(q)+"&type=video&hl=ar",6000);
+    if(!Array.isArray(d))throw new Error("bad shape");
+    return d.filter(v=>v&&v.type==="video"&&/^[\w-]{11}$/.test(v.videoId||""))
+      .map(v=>({id:v.videoId,title:v.title||"",channel:v.author||"",
+                views:fmtViews(v.viewCount),dur:fmtDur(v.lengthSeconds)}));
+  }
+  const d=await fetchJSON(pv.base+"/search?q="+encodeURIComponent(q)+"&filter=videos",6000);
+  const items=d&&Array.isArray(d.items)?d.items:[];
+  return items.map(v=>{
+    const id=((v.url||"").match(/[?&]v=([\w-]{11})/)||[])[1];
+    return id?{id,title:v.title||"",channel:v.uploaderName||"",
+               views:fmtViews(v.views),dur:fmtDur(v.duration)}:null;
+  }).filter(Boolean);
+}
+async function fetchResults(q){
+  const seen=new Set();
+  for(const pv of SEARCH_PROVIDERS){
+    try{
+      const out=(await fetchViaProvider(pv,q)).filter(v=>{
+        if(seen.has(v.id)||!v.title)return false; seen.add(v.id); return true;
+      }).slice(0,24);
+      if(out.length)return out;
+    }catch(e){/* البديل اللي بعده */}
+  }
+  throw new Error("all search providers failed");
+}
+
+function filtersHTML(active){
+  const f=[["all","grid","الكل"],["fav","pin","المفضلة"],["recent","hist","آخر مشاهدة"]];
+  return f.map(x=>'<button class="fbtn'+(active===x[0]?" on":"")+'" data-f="'+x[0]+'">'+I[x[1]]+x[2]+'</button>').join("")
+    +'<button class="fbtn" data-f="quality">'+I.sliders+'جودة '+quality+'</button>'
+    +'<span class="fbtn" style="cursor:default">'+I.shield+'من غير حساب</span>';
+}
+function bindFilters(active){
+  $("#filters").innerHTML=filtersHTML(active);
+  $$("#filters [data-f]").forEach(b=>b.onclick=()=>nav(b.dataset.f));
+}
+function rowHTML(v){
+  return '<button class="row glass" data-id="'+v.id+'"><span class="thumb"><img loading="lazy" src="'+thumb(v.id)+'" alt="">'
+    +(v.dur?'<span class="dur">'+esc(v.dur)+'</span>':"")
+    +'<span class="playdot">'+I.play+'</span></span><span><h3>'+esc(v.title)+'</h3>'
+    +'<p class="ch">'+esc(v.channel)+(v.views?" — "+esc(v.views):"")+'</p></span></button>';
+}
+function renderList(items,title,active){
+  $("#listTitle").textContent=title; bindFilters(active); show("list"); setNav(active);
+  const body=$("#listBody");
+  if(!items.length){
+    body.innerHTML='<div class="state glass">مفيش حاجة هنا لسه.</div>'; return;
+  }
+  const f=items[0], rest=items.slice(1,1+shown);
+  body.innerHTML='<div id="grid">'
+    +'<article class="feat glass" data-id="'+f.id+'"><div class="thumb"><img src="'+thumb(f.id,true)+'" alt="">'
+    +'<span class="badge">مميز</span>'+(f.dur?'<span class="dur">'+esc(f.dur)+'</span>':"")
+    +'<span class="playdot">'+I.play+'</span></div><div class="meta"><h3>'+esc(f.title)+'</h3>'
+    +'<p class="ch">'+esc(f.channel)+(f.views?" — "+esc(f.views):"")+'</p>'
+    +'<p style="margin-top:12px"><span class="btn gold">شغّل دلوقتي</span></p></div></article>'
+    +'<div class="rows">'+rest.map(rowHTML).join("")+'</div></div>'
+    +(1+shown<items.length?'<button class="btn more" id="moreBtn">عرض المزيد</button>':"");
+  body.querySelectorAll("[data-id]").forEach(el=>el.onclick=()=>{
+    const v=items.find(x=>x.id===el.dataset.id); if(v)openPlay(v,items);
+  });
+  const mb=$("#moreBtn");
+  if(mb)mb.onclick=()=>{shown+=6;renderList(items,title,active)};  // المزيد من اللي اتجاب أصلًا، من غير طلب جديد
+}
+async function doSearch(q){
+  q=(q||"").trim(); if(!q)return;
+  lastQuery=q; $("#q").value=q; $("#q2").value=q;
+  const last=[q,...store.get("searches",[]).filter(x=>x!==q)].slice(0,3);
+  store.set("searches",last); renderChips();
+  $("#listTitle").textContent="فيديو خفيف"; bindFilters("all"); show("list"); setNav("all");
+  $("#listBody").innerHTML='<div class="state glass">بندور على «'+esc(q)+'»…</div>';
+  try{
+    results=await fetchResults(q); shown=6;
+    renderList(results,"نتائج: "+q,"all");
+  }catch(e){
+    /* المتصفح منع الجلب المباشر (CORS غالبًا) — حالة خطأ صادقة من غير نتائج وهمية */
+    $("#listBody").innerHTML='<div class="state glass">'
+      +'البحث البديل عبر الخوادم الوسيطة العامة فشل دلوقتي، فمش هنعرض نتائج وهمية.<br>'
+      +'افتح النتائج في يوتيوب، أو انسخ رابط أي فيديو والصقه في البحث هنا وهيتفتح على طول.<br>'
+      +'<a class="btn gold" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='
+      +encodeURIComponent(q)+'">فتح نتائج يوتيوب</a></div>';
+  }
+}
+function pastedVideo(q){
+  const m=q.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/)
+        ||q.match(/^([\w-]{11})$/);
+  return m?{id:m[1],title:"فيديو من رابط ملصوق",channel:"",views:"",dur:""}:null;
+}
+function submitSearch(input){
+  const q=input.value.trim(); if(!q)return;
+  const v=pastedVideo(q);
+  if(v){results=[v];openPlay(v,[v]);return}
+  doSearch(q);
+}
+$("#searchForm").onsubmit=e=>{e.preventDefault();submitSearch($("#q"))};
+$("#searchForm2").onsubmit=e=>{e.preventDefault();submitSearch($("#q2"))};
+
+/* التشغيل: الصورة المصغرة أولًا، والمشغل الرسمي يتحمل عند الضغط بس */
+const VQ={"240":"small","360":"medium","480":"large"};
+function isFav(id){return store.get("fav",[]).some(v=>v.id===id)}
+function openPlay(v,items){
+  current=v; results=items||results;
+  const rec=[v,...store.get("recent",[]).filter(x=>x.id!==v.id)].slice(0,24);
+  store.set("recent",rec);
+  show("play"); setNav("all");
+  $("#stage").innerHTML='<img class="poster" src="'+thumb(v.id,true)+'" alt="">'
+    +'<button class="bigplay" id="bigPlay" aria-label="شغّل"><span class="c">'+I.playDark+'</span></button>';
+  $("#bigPlay").onclick=startPlayer;
+  renderControls();
+  const next=results.filter(x=>x.id!==v.id);
+  $("#nextBtn").style.display=next.length?"":"none";
+  $("#nextList").style.display="none"; $("#nextList").innerHTML="";
+  $("#nextBtn").textContent="إظهار التالي";
+  $("#nextBtn").onclick=()=>{
+    const nl=$("#nextList"), open=nl.style.display!=="flex";
+    if(open&&!nl.innerHTML){           // التالي ما يتحملش إلا بضغطة
+      nl.innerHTML=next.slice(0,8).map(rowHTML).join("");
+      nl.querySelectorAll("[data-id]").forEach(el=>el.onclick=()=>{
+        const n=next.find(x=>x.id===el.dataset.id); if(n)openPlay(n,results);
+      });
+    }
+    nl.style.display=open?"flex":"none";
+    $("#nextBtn").textContent=open?"إخفاء التالي":"إظهار التالي";
+  };
+}
+function startPlayer(){
+  const v=current; if(!v)return;
+  $("#stage").innerHTML='<iframe id="yt" title="مشغل يوتيوب الرسمي" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen '
+    +'src="https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&rel=0&enablejsapi=1&vq='+VQ[quality]+'"></iframe>';
+  const fr=$("#yt");
+  fr.onload=()=>{postYT(muted?"mute":"unMute");postYT("setVolume",[volume])};
+}
+function postYT(func,args){
+  const fr=$("#yt"); if(!fr||!fr.contentWindow)return;
+  fr.contentWindow.postMessage(JSON.stringify({event:"command",func:func,args:args||[]}),"https://www.youtube-nocookie.com");
+}
+function renderControls(){
+  const v=current, fav=isFav(v.id);
+  $("#controls").innerHTML='<h3>'+esc(v.title)+'</h3>'
+    +(v.channel?'<span class="ch" style="width:100%;color:var(--muted)">'+esc(v.channel)+(v.views?" — "+esc(v.views):"")+'</span>':"")
+    +["240","360","480"].map(q=>'<button class="qbtn'+(quality===q?" on":"")+'" data-q="'+q+'">'+q+'p</button>').join("")
+    +'<button class="btn" id="muteBtn">'+(muted?I.mute:I.vol)+(muted?"تشغيل الصوت":"كتم")+'</button>'
+    +'<input type="range" id="volRange" min="0" max="100" value="'+volume+'" aria-label="مستوى الصوت">'
+    +'<button class="btn" id="favBtn">'+I.pin.replace('viewBox','width="17" height="17" viewBox')+(fav?"في المفضلة":"ضيف للمفضلة")+'</button>'
+    +'<a class="btn gold" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+v.id+'">فتح في يوتيوب</a>';
+  $$("#controls .qbtn").forEach(b=>b.onclick=()=>{
+    quality=b.dataset.q; store.set("quality",quality); renderControls();
+    if($("#yt"))startPlayer();          // إعادة تحميل المشغل بتلميح الجودة الجديد
+  });
+  $("#muteBtn").onclick=()=>{muted=!muted;postYT(muted?"mute":"unMute");renderControls()};
+  $("#volRange").oninput=e=>{volume=+e.target.value;if(volume>0&&muted){muted=false;postYT("unMute")}postYT("setVolume",[volume])};
+  $("#favBtn").onclick=()=>{
+    let favs=store.get("fav",[]);
+    favs=fav?favs.filter(x=>x.id!==v.id):[v,...favs].slice(0,48);
+    store.set("fav",favs); renderControls();
+  };
+}
+$("#backBtn").onclick=()=>{
+  if(results.length){shown=Math.max(shown,6);renderList(results,lastQuery?"نتائج: "+lastQuery:"فيديو خفيف","all")}
+  else{show("home");setNav("home")}
+};
+
+/* التنقل */
+function nav(k){
+  if(k==="home"){show("home");setNav("home");return}
+  if(k==="all"){
+    if(results.length){shown=Math.max(shown,6);renderList(results,lastQuery?"نتائج: "+lastQuery:"فيديو خفيف","all")}
+    else{show("home");setNav("home");$("#q").focus()}
+    return;
+  }
+  if(k==="fav"){shown=24;renderList(store.get("fav",[]),"المفضلة","fav");return}
+  if(k==="recent"){shown=24;renderList(store.get("recent",[]),"آخر مشاهدة","recent");return}
+  if(k==="quality"){
+    quality=quality==="240"?"360":quality==="360"?"480":"240";
+    store.set("quality",quality);
+    if(current&&!$("#play").classList.contains("hidden")){renderControls();if($("#yt"))startPlayer()}
+    else if(!$("#list").classList.contains("hidden"))bindFilters($$("#filters .fbtn.on")[0]?.dataset.f||"all");
+    alert("الجودة الافتراضية بقت "+quality+"p (تلميح ليوتيوب، وممكن يغيّرها حسب الاتصال)");
+    return;
+  }
+  if(k==="privacy"){
+    alert("الخصوصية: مفيش حساب ولا تعليقات ولا توصيات. المفضلة وآخر مشاهدة وآخر بحث محفوظة على جهازك بس. البحث بيمر عبر خادم وسيط عام (Invidious/Piped) لأن يوتيوب بيمنع البحث المباشر من الصفحة، فكلمة البحث بتوصل للخادم الوسيط ده. "
+      +"التشغيل بالمشغل الرسمي المضمّن من يوتيوب، وإعلاناته وقيود التضمين بتاعته بتفضل موجودة.");
+  }
+}
+$$("#side .navbtn[data-nav]").forEach(b=>b.onclick=()=>nav(b.dataset.nav));
+$$("#shortcuts .sc").forEach(b=>b.onclick=()=>nav(b.dataset.sc));
+</script>
+</body>
+</html>
